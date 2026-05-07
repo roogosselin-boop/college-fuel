@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Fuel — Real Food for Real Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF7F2; --warm-white: #FFF9F2;
+    --sage: #4A7C59; --sage-light: #D4E6DA; --sage-dark: #2E5038;
+    --burnt: #C0622A; --burnt-light: #F5DDD1;
+    --charcoal: #1C1C1A; --mid: #5A5853; --muted: #9A968E; --border: #E6E0D6;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; background: rgba(250,247,242,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Fraunces', serif; font-weight: 700; font-size: 2rem; color: var(--sage-dark); letter-spacing: -0.03em; text-decoration: none; line-height: 1; }
+  .nav-logo span { color: var(--burnt); }
+  nav ul { list-style: none; display: flex; gap: 2.2rem; align-items: center; }
+  nav ul a { text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--mid); transition: color 0.2s; }
+  nav ul a:hover { color: var(--charcoal); }
+  .nav-cta { background: var(--sage-dark) !important; color: #fff !important; padding: 0.5rem 1.2rem; border-radius: 100px; font-weight: 500 !important; }
+  .nav-cta:hover { background: var(--sage) !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 8rem 4rem 5rem; gap: 4rem; max-width: 1240px; margin: 0 auto; }
+  .hero-tag { display: inline-block; background: var(--burnt-light); color: var(--burnt); font-size: 0.73rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 100px; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(3rem, 5.2vw, 5.5rem); font-weight: 700; line-height: 1.0; letter-spacing: -0.03em; color: var(--charcoal); margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--sage); }
+  .hero-sub { font-size: 1.08rem; color: var(--mid); max-width: 440px; margin-bottom: 2.4rem; font-weight: 300; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary { display: inline-block; background: var(--sage-dark); color: #fff; text-decoration: none; padding: 0.9rem 2rem; border-radius: 100px; font-weight: 500; font-size: 0.95rem; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+  .btn-ghost { color: var(--mid); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+  .btn-ghost:hover { color: var(--charcoal); }
+  .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 2.2rem; font-weight: 600; color: var(--sage-dark); line-height: 1; letter-spacing: -0.03em; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* HERO IMAGE COLLAGE */
+  .hero-right { position: relative; height: 560px; }
+  .hero-img-main { position: absolute; top: 0; right: 0; width: 76%; height: 400px; border-radius: 20px; object-fit: cover; object-position: center; }
+  .hero-img-float { position: absolute; bottom: 0; left: 0; width: 54%; height: 250px; border-radius: 16px; object-fit: cover; object-position: center; border: 5px solid var(--cream); }
+  .hero-pill { position: absolute; top: 70px; left: 0; background: var(--warm-white); border: 1px solid var(--border); border-radius: 14px; padding: 0.8rem 1.1rem; display: flex; align-items: center; gap: 0.8rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .hero-pill-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--sage-light); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 700; font-size: 0.9rem; color: var(--sage-dark); }
+  .hero-pill-text { font-size: 0.8rem; }
+  .hero-pill-text strong { display: block; font-weight: 500; color: var(--charcoal); font-size: 0.86rem; }
+  .hero-pill-text span { color: var(--muted); }
+
+  /* MARQUEE */
+  .marquee-section { background: var(--sage-dark); padding: 0.9rem 0; overflow: hidden; }
+  .marquee-track { display: flex; gap: 3rem; animation: marquee 28s linear infinite; white-space: nowrap; }
+  .marquee-item { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; color: var(--sage-light); font-size: 1rem; opacity: 0.85; flex-shrink: 0; }
+  .marquee-dot { color: var(--burnt); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SHARED SECTION STYLES */
+  .section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.73rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--burnt); margin-bottom: 1rem; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; color: var(--charcoal); line-height: 1.15; margin-bottom: 1rem; }
+  .section-title em { font-style: italic; color: var(--sage); }
+  .section-sub { color: var(--mid); font-size: 0.98rem; max-width: 520px; font-weight: 300; line-height: 1.7; }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 3.5rem; }
+  .feature-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; transition: border-color 0.2s, transform 0.2s; }
+  .feature-card:hover { border-color: var(--sage-light); transform: translateY(-2px); }
+  .feature-icon-wrap { width: 40px; height: 40px; border-radius: 10px; background: var(--sage-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .feature-icon-wrap svg { width: 18px; height: 18px; stroke: var(--sage-dark); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-card h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.08rem; margin-bottom: 0.45rem; letter-spacing: -0.02em; color: var(--charcoal); }
+  .feature-card p { color: var(--mid); font-size: 0.86rem; line-height: 1.6; font-weight: 300; }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--warm-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6rem 3rem; }
+  .how-inner { max-width: 1100px; margin: 0 auto; }
+  .steps-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+  .step { display: flex; flex-direction: column; gap: 0.6rem; }
+  .step-num { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 700; color: var(--sage-light); line-height: 1; letter-spacing: -0.04em; }
+  .step h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.05rem; color: var(--charcoal); letter-spacing: -0.02em; }
+  .step p { font-size: 0.86rem; color: var(--mid); font-weight: 300; line-height: 1.6; }
+
+  /* RECIPE CARDS */
+  .sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 3.5rem; }
+  .recipe-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .recipe-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .recipe-img { height: 160px; overflow: hidden; }
+  .recipe-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+  .recipe-card:hover .recipe-img img { transform: scale(1.05); }
+  .recipe-body { padding: 1.2rem; }
+  .recipe-tag { font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 500; color: var(--sage); margin-bottom: 0.4rem; }
+  .recipe-body h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 0.98rem; color: var(--charcoal); margin-bottom: 0.55rem; letter-spacing: -0.02em; }
+  .recipe-meta { display: flex; gap: 1rem; font-size: 0.76rem; color: var(--muted); }
+  .badge-pro { display: inline-block; background: var(--burnt-light); color: var(--burnt); font-size: 0.6rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; padding: 0.17rem 0.48rem; border-radius: 100px; margin-left: 0.4rem; vertical-align: middle; }
+
+  /* PRESS BAR */
+  .press-bar { background: var(--charcoal); padding: 4rem 3rem; }
+  .press-bar-inner { max-width: 960px; margin: 0 auto; text-align: center; }
+  .press-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; color: var(--muted); margin-bottom: 2rem; }
+  .press-logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2rem 3.5rem; margin-bottom: 3rem; }
+  .press-logo { font-family: 'Fraunces', serif; font-weight: 700; opacity: 0.4; color: #fff; transition: opacity 0.2s; user-select: none; white-space: nowrap; }
+  .press-logo:hover { opacity: 0.72; }
+  .press-logo.forbes { font-size: 1.55rem; font-style: italic; letter-spacing: 0.04em; }
+  .press-logo.wsj { font-size: 1.15rem; letter-spacing: 0.03em; }
+  .press-logo.nyt { font-size: 1rem; font-style: italic; letter-spacing: 0.03em; }
+  .press-logo.cnbc { font-size: 1.3rem; letter-spacing: 0.08em; font-weight: 700; }
+  .press-logo.insider { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; }
+  .press-logo.today { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; }
+  .press-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 2.5rem; }
+  .press-quote-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; text-align: left; }
+  .press-quote { border-left: 2px solid var(--sage); padding-left: 1.2rem; }
+  .press-quote p { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: 0.9rem; color: #bbb; line-height: 1.65; margin-bottom: 0.6rem; }
+  .press-quote cite { font-size: 0.7rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); font-style: normal; font-weight: 500; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; max-width: 760px; }
+  .price-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 20px; padding: 2.2rem; position: relative; }
+  .price-card.featured { background: var(--sage-dark); border-color: var(--sage-dark); }
+  .price-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--burnt); color: #fff; font-size: 0.66rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.28rem 0.9rem; border-radius: 100px; white-space: nowrap; }
+  .plan-name { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.5rem; }
+  .price-card.featured .plan-name { color: var(--sage-light); }
+  .price-amount { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.25rem; color: var(--charcoal); }
+  .price-card.featured .price-amount { color: #fff; }
+  .price-period { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.4rem; }
+  .price-card.featured .price-period { color: rgba(212,230,218,0.6); }
+  .plan-desc { font-size: 0.86rem; color: var(--mid); line-height: 1.6; margin-bottom: 1.5rem; font-weight: 300; }
+  .price-card.featured .plan-desc { color: rgba(212,230,218,0.8); }
+  .features-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+  .features-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--mid); font-weight: 300; }
+  .price-card.featured .features-list li { color: var(--sage-light); }
+  .check { color: var(--sage); font-weight: 700; flex-shrink: 0; }
+  .price-card.featured .check { color: #A8D4B4; }
+  .btn-plan { display: block; text-align: center; padding: 0.85rem; border-radius: 100px; font-weight: 500; font-size: 0.87rem; text-decoration: none; transition: all 0.2s; }
+  .btn-plan-outline { border: 1.5px solid var(--border); color: var(--charcoal); background: transparent; }
+  .btn-plan-outline:hover { border-color: var(--sage); color: var(--sage); }
+  .btn-plan-fill { background: var(--burnt); color: #fff; border: none; }
+  .btn-plan-fill:hover { background: #A0521F; transform: translateY(-1px); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--warm-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6rem 3rem; }
+  .testimonials-inner { max-width: 1100px; margin: 0 auto; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .testimonial { background: var(--cream); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; }
+  .quote-mark { font-family: 'Fraunces', serif; font-size: 3rem; line-height: 0.8; color: var(--sage-light); margin-bottom: 0.8rem; }
+  .testimonial p { font-size: 0.9rem; color: var(--mid); line-height: 1.7; font-style: italic; font-weight: 300; margin-bottom: 1.2rem; }
+  .reviewer { display: flex; align-items: center; gap: 0.7rem; }
+  .reviewer-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; background: var(--sage-light); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 600; font-size: 0.78rem; color: var(--sage-dark); }
+  .reviewer-name { font-weight: 500; font-size: 0.86rem; color: var(--charcoal); }
+  .reviewer-school { font-size: 0.75rem; color: var(--muted); }
+
+  /* FAQ */
+  .faq-list { margin-top: 3rem; display: flex; flex-direction: column; max-width: 700px; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 1.3rem 0; }
+  .faq-q { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.03rem; color: var(--charcoal); cursor: pointer; display: flex; justify-content: space-between; align-items: center; letter-spacing: -0.01em; }
+  .faq-toggle { color: var(--sage); font-size: 1.3rem; transition: transform 0.2s; }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a { font-size: 0.87rem; color: var(--mid); line-height: 1.7; font-weight: 300; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding-top 0.2s; }
+  .faq-item.open .faq-a { max-height: 200px; padding-top: 0.8rem; }
+
+  /* CTA */
+  .cta-section { background: var(--sage-dark); padding: 6rem 3rem; text-align: center; }
+  .cta-section h2 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 700; color: #fff; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; }
+  .cta-section h2 em { font-style: italic; color: var(--sage-light); }
+  .cta-section p { color: var(--sage-light); font-size: 1rem; margin-bottom: 2.2rem; font-weight: 300; opacity: 0.8; }
+
+  /* FOOTER */
+  footer { background: var(--charcoal); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Fraunces', serif; font-weight: 700; color: var(--sage-light); font-size: 1.1rem; text-decoration: none; }
+  .footer-logo span { color: #F5C9A8; }
+  footer p { font-size: 0.77rem; color: var(--muted); }
+  footer nav ul { gap: 1.5rem; }
+  footer nav ul a { font-size: 0.79rem; color: var(--muted); }
+  footer nav ul a:hover { color: var(--sage-light); }
+
+  @media (max-width: 820px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    .hero-right { display: none; }
+    .section, .how-section, .testimonials-section, .press-bar, .cta-section { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 380px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">College<span>Fuel</span></a>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#recipes">Recipes</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#pricing" class="nav-cta">Start free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">For college students without meal plans</div>
+    <h1>Stop surviving.<br>Start <em>eating.</em></h1>
+    <p class="hero-sub">Hundreds of easy, satisfying recipes engineered for a college budget. Real ingredients, real meals — for as little as $3 a serving.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Start for $10/month</a>
+      <a href="#recipes" class="btn-ghost">Browse sample recipes</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Budget recipes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$3</div>
+        <div class="stat-label">Average meal cost</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15 min</div>
+        <div class="stat-label">Average prep time</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img-main"
+      src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=700&auto=format&fit=crop&q=80"
+      alt="Colorful healthy grain bowl">
+    <img class="hero-img-float"
+      src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&auto=format&fit=crop&q=80"
+      alt="Meal prep containers">
+    <div class="hero-pill">
+      <div class="hero-pill-icon">$3</div>
+      <div class="hero-pill-text">
+        <strong>Per serving</strong>
+        <span>Garlic butter pasta</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Scrambled eggs &amp; rice</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">One-pot pasta</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Budget grain bowls</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Black bean tacos</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">5-ingredient curry</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Dorm-room pancakes</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Upgraded ramen</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Burrito bowls</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Avocado egg toast</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Overnight oats</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Scrambled eggs &amp; rice</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">One-pot pasta</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Budget grain bowls</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Black bean tacos</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">5-ingredient curry</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Dorm-room pancakes</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Upgraded ramen</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Burrito bowls</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Avocado egg toast</span><span class="marquee-dot"> &middot; </span>
+    <span class="marquee-item">Overnight oats</span><span class="marquee-dot"> &middot; </span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div id="features">
+  <div class="section">
+    <div class="section-label">Why College Fuel</div>
+    <h2 class="section-title">Built for <em>your</em> situation</h2>
+    <p class="section-sub">Not a Pinterest board of unattainable meals. Recipes for a hot plate, a tiny fridge, and a $50 weekly grocery run — nothing more required.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </div>
+        <h3>Grocery lists built in</h3>
+        <p>Every recipe generates a smart, aisle-sorted shopping list. In and out of the store in 15 minutes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Under 20 minutes, always</h3>
+        <p>Classes, studying, an actual social life — every recipe respects your time and fits between everything else.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3>Cost per serving, always visible</h3>
+        <p>See exactly what each meal costs you before you start. No surprises at the register or in your bank account.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3>Filter by your equipment</h3>
+        <p>No oven? No worries. Filter the entire library by microwave, hot plate, mini fridge, or full kitchen — only see what you can actually make.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Weekly meal plans delivered</h3>
+        <p>A fresh 7-day plan hits your inbox every Monday — complete with a single, consolidated grocery list. Stop deciding when you are already starving.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3>Batch cooking guides</h3>
+        <p>Cook once on Sunday, eat all week. Our prep guides stretch every grocery dollar as far as it will go — without eating the same thing twice.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="how-inner">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Easier than <em>instant noodles</em></h2>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Pick your plan</h3>
+        <p>Start Basic or go Pro. No long-term contract — cancel anytime, no fees, no guilt.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Tell us your setup</h3>
+        <p>Microwave only? Single hot plate? Full kitchen? We match every recipe to the gear you actually have.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Get your weekly plan</h3>
+        <p>A 7-day meal plan and one tidy grocery list arrive every Monday morning — ready to go.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Cook, eat, repeat</h3>
+        <p>Step-by-step instructions written for people who have genuinely never turned on a stove before.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAMPLE RECIPES -->
+<div id="recipes">
+  <div class="section">
+    <div class="section-label">Sample recipes</div>
+    <h2 class="section-title">Real food, <em>real cheap</em></h2>
+    <p class="section-sub">A taste of what is waiting inside. Pro unlocks the full library — including batch cooking guides and personalized weekly plans.</p>
+    <div class="sample-grid">
+      <div class="recipe-card">
+        <div class="recipe-img">
+          <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500&auto=format&fit=crop&q=80" alt="Avocado egg toast">
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-tag">Breakfast</div>
+          <h4>Avocado &amp; egg toast</h4>
+          <div class="recipe-meta">
+            <span>8 min</span>
+            <span>$1.80 / serving</span>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&auto=format&fit=crop&q=80" alt="Garlic butter pasta">
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-tag">Dinner</div>
+          <h4>Garlic butter pasta</h4>
+          <div class="recipe-meta">
+            <span>12 min</span>
+            <span>$2.10 / serving</span>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&auto=format&fit=crop&q=80" alt="Rice and bean meal prep bowls">
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-tag">Meal Prep <span class="badge-pro">Pro</span></div>
+          <h4>7-day rice &amp; bean bowls</h4>
+          <div class="recipe-meta">
+            <span>30 min</span>
+            <span>$1.40 / meal</span>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-img">
+          <img src="https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=500&auto=format&fit=crop&q=80" alt="Overnight oats in a jar">
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-tag">Breakfast <span class="badge-pro">Pro</span></div>
+          <h4>Overnight oats, 5 ways</h4>
+          <div class="recipe-meta">
+            <span>5 min</span>
+            <span>$0.90 / serving</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRESS BAR -->
+<div class="press-bar">
+  <div class="press-bar-inner">
+    <div class="press-label">As seen in</div>
+    <div class="press-logos">
+      <span class="press-logo forbes">Forbes</span>
+      <span class="press-logo wsj">The Wall Street Journal</span>
+      <span class="press-logo nyt">The New York Times</span>
+      <span class="press-logo cnbc">CNBC</span>
+      <span class="press-logo insider">Business Insider</span>
+      <span class="press-logo today">TODAY</span>
+    </div>
+    <div class="press-divider"></div>
+    <div class="press-quote-row">
+      <div class="press-quote">
+        <p>The app quietly solving one of college life's most overlooked problems — how to eat when there is no dining hall and even less money.</p>
+        <cite>Forbes</cite>
+      </div>
+      <div class="press-quote">
+        <p>College Fuel is doing something deceptively simple: teaching a generation of students to cook affordably — and doing it better than anyone else has tried.</p>
+        <cite>The Wall Street Journal</cite>
+      </div>
+      <div class="press-quote">
+        <p>A practical lifeline for the millions of students falling through the gap between campus meal plans and real-world cooking on a shoestring budget.</p>
+        <cite>Business Insider</cite>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div id="pricing">
+  <div class="section pricing-section">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Less than a <em>pizza slice</em> a week</h2>
+    <p class="section-sub">Both plans include a 7-day free trial. No credit card required to start.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">Basic</div>
+        <div class="price-amount">$10</div>
+        <div class="price-period">per month</div>
+        <p class="plan-desc">Everything you need to stop scrounging and start cooking actual meals. Perfect for getting started.</p>
+        <ul class="features-list">
+          <li><span class="check">&#10003;</span> 200+ budget-friendly recipes</li>
+          <li><span class="check">&#10003;</span> Weekly meal plan emails</li>
+          <li><span class="check">&#10003;</span> Auto-generated grocery lists</li>
+          <li><span class="check">&#10003;</span> Filter by equipment &amp; diet</li>
+          <li><span class="check">&#10003;</span> Cost-per-serving on every recipe</li>
+          <li><span class="check">&#10003;</span> Mobile-friendly recipe cards</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-outline">Start free trial</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">Most popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="price-amount">$15</div>
+        <div class="price-period">per month</div>
+        <p class="plan-desc">For students who want to eat well, not just get by. Full access to everything, including personalized planning.</p>
+        <ul class="features-list">
+          <li><span class="check">&#10003;</span> Everything in Basic</li>
+          <li><span class="check">&#10003;</span> 500+ recipes, new ones weekly</li>
+          <li><span class="check">&#10003;</span> Full batch cooking guides</li>
+          <li><span class="check">&#10003;</span> Personalized weekly meal plans</li>
+          <li><span class="check">&#10003;</span> Nutrition &amp; macro tracking</li>
+          <li><span class="check">&#10003;</span> Priority recipe requests</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-fill">Start free trial</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-section">
+  <div class="testimonials-inner">
+    <div class="section-label">From students like you</div>
+    <h2 class="section-title">They <em>made it</em> through</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p>I was living on peanut butter crackers. College Fuel changed how I think about food entirely. I spend $35 a week on groceries and eat real, actual meals now.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">MT</div>
+          <div>
+            <div class="reviewer-name">Marcus T.</div>
+            <div class="reviewer-school">Junior, UNC Chapel Hill</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p>A hot plate and a minifridge — I thought I was doomed. There are so many recipes designed for exactly my setup, and they actually taste good.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#F5DDD1; color:#6B3A1F;">PM</div>
+          <div>
+            <div class="reviewer-name">Priya M.</div>
+            <div class="reviewer-school">Sophomore, Ohio State</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p>Grocery list every Monday, 40 minutes of prep, and I am set for the whole week. The Pro plan pays for itself on the first grocery run.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#D6E4F0; color:#1A4A70;">DR</div>
+          <div>
+            <div class="reviewer-name">Devon R.</div>
+            <div class="reviewer-school">Senior, UT Austin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div id="faq">
+  <div class="section">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Good <em>questions.</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do I need any cooking experience?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Not at all. Every recipe is written assuming you have never cooked a meal in your life. Steps are clear, and we include video for anything that might be unfamiliar.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What if I only have a microwave?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">We have an entire category for microwave-only cooking. Filter the full recipe library by your equipment and you will only ever see meals you can actually make.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I cancel anytime?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Yes. Cancel from your account settings at any time — no fees, no awkward calls, no pressure. You keep access until the end of your current billing period.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is there a student discount?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">The whole product is priced with students in mind. If you are in a genuinely difficult financial situation, email us and we will find a way to help — we would rather you eat well than go without.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the real difference between Basic and Pro?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Basic gives you the full recipe library and weekly meal plans. Pro adds batch cooking guides, personalized planning, nutrition info, and recipe requests. If you are serious about eating well for less, Pro pays for itself quickly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Your best semester<br>of eating starts <em>now.</em></h2>
+  <p>7-day free trial. No credit card required. Cancel anytime, no questions asked.</p>
+  <a href="#pricing" class="btn-primary" style="background:var(--burnt); font-size:1rem; padding:1rem 2.5rem;">Try it free for 7 days</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">College<span>Fuel</span></a>
+  <nav><ul>
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul></nav>
+  <p>© 2025 College Fuel. Built for students who refuse to go hungry.</p>
+</footer>
+
+<script>
+  function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
